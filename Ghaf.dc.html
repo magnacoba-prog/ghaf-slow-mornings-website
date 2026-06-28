@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#F4EFE6;color:#1C1A17;font-family:"Newsreader",Georgia,serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  ::selection{background:#1C1A17;color:#EDE7DD}
+  img{display:block}
+  a{color:inherit;text-decoration:none}
+  @keyframes ghafBob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  @media(max-width:860px){
+    .ghaf-hero{grid-template-columns:1fr !important;min-height:auto !important}
+    .ghaf-hero > div:last-child{min-height:64vh}
+    .ghaf-split,.ghaf-3col,.ghaf-2col,.ghaf-foot{grid-template-columns:1fr !important}
+    .ghaf-foot{gap:40px}
+  }
+  @media(max-width:720px){ [data-navlink]{display:none !important} }
+  @media(max-width:520px){ h1{font-size:54px !important} }
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"CafeOrCoffeeShop",
+  "name":"Ghaf",
+  "description":"A specialty coffee and slow-brunch house in Alserkal Avenue, Dubai. Single-origin coffee, unhurried mornings and a calm, light-filled space made for working, meeting and slow living.",
+  "url":"https://ghaf.cafe",
+  "image":"https://images.pexels.com/photos/6802982/pexels-photo-6802982.jpeg",
+  "servesCuisine":["Coffee","Brunch","Bakery","Levantine"],
+  "priceRange":"$$",
+  "telephone":"+971 4 000 0000",
+  "address":{"@type":"PostalAddress","streetAddress":"Unit 12, Alserkal Avenue, Al Quoz 1","addressLocality":"Dubai","addressRegion":"Dubai","addressCountry":"AE"},
+  "geo":{"@type":"GeoCoordinates","latitude":25.1418,"longitude":55.2326},
+  "areaServed":"Dubai, United Arab Emirates",
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"07:00","closes":"19:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday","Sunday"],"opens":"07:00","closes":"22:00"}
+  ],
+  "founder":{"@type":"Person","name":"Layla Al Marri","jobTitle":"Founder & Head of Coffee"},
+  "sameAs":["https://instagram.com/ghaf.cafe"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Where is Ghaf located in Dubai?","acceptedAnswer":{"@type":"Answer","text":"Ghaf is in Unit 12, Alserkal Avenue, Al Quoz 1, Dubai. It sits inside the arts district, a few minutes from Sheikh Zayed Road with free street parking nearby."}},
+    {"@type":"Question","name":"Is Ghaf laptop and remote-work friendly?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mornings are built for focus, with fast Wi-Fi, generous tables and power at most seats. We keep music low until midday."}},
+    {"@type":"Question","name":"Do you take reservations for brunch?","acceptedAnswer":{"@type":"Answer","text":"Weekday tables are walk-in. Weekend brunch (Friday to Sunday) can be reserved, and we recommend booking for groups of four or more."}},
+    {"@type":"Question","name":"Do you have vegetarian and vegan options?","acceptedAnswer":{"@type":"Answer","text":"Most of the kitchen is vegetable-led. We always carry vegetarian plates and clearly marked vegan and gluten-free options, plus oat and almond milk at the bar."}}
+  ]
+}
+</script>
+</helmet>
+
+<div id="ghaf-root" style="position:relative;width:100%;overflow-x:hidden">
+
+  <!-- NAV -->
+  <header data-nav="1" style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,72px);transition:background .5s ease, border-color .5s ease, padding .5s ease;border-bottom:1px solid rgba(28,26,23,0)">
+    <a href="#top" style="display:flex;align-items:baseline;gap:10px">
+      <span style="font-size:24px;letter-spacing:.32em;font-weight:500;padding-left:.32em">GHAF</span>
+      <span style="font-family:'Noto Naskh Arabic',serif;font-size:18px;color:#8A6E55">غاف</span>
+    </a>
+    <nav style="display:flex;align-items:center;gap:clamp(18px,2.6vw,40px)">
+      <a href="#atmosphere" data-navlink style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500">Atmosphere</a>
+      <a href="#coffee" data-navlink style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500">Coffee</a>
+      <a href="#kitchen" data-navlink style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500">Kitchen</a>
+      <a href="#space" data-navlink style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500">The Space</a>
+      <a href="#visit" data-navcta style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border:1px solid currentColor;padding:11px 20px;border-radius:999px">Visit</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="ghaf-hero" style="display:grid;grid-template-columns:1fr 1.12fr;min-height:100vh">
+    <div style="display:flex;flex-direction:column;justify-content:space-between;padding:clamp(96px,12vh,150px) clamp(24px,5vw,72px) clamp(40px,6vh,64px);background:#F4EFE6">
+      <span data-reveal="up" style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#8A6E55">A house of slow mornings — Dubai</span>
+      <div>
+        <h1 data-reveal="up" style="margin:0;font-weight:400;font-size:clamp(46px,7.2vw,108px);line-height:.98;letter-spacing:-.02em">The morning,<br><em style="font-style:italic;font-weight:300">unhurried.</em></h1>
+        <p data-reveal="up" style="margin:28px 0 0;max-width:30ch;font-size:clamp(18px,1.5vw,21px);line-height:1.6;font-weight:300;color:#5B5347">Specialty coffee and an unhurried brunch beneath the desert's most patient tree — in the heart of Alserkal Avenue.</p>
+        <div data-reveal="up" style="display:flex;align-items:center;gap:28px;margin-top:40px">
+          <a href="#visit" style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;background:#1C1A17;color:#F4EFE6;padding:16px 30px;border-radius:999px">Reserve a table</a>
+          <a href="#atmosphere" style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;border-bottom:1px solid #8A6E55;padding-bottom:3px;color:#1C1A17">See the space</a>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;color:#8A6E55">
+        <span style="display:inline-block;animation:ghafBob 2.4s ease-in-out infinite;font-size:18px">↓</span>
+        <span style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase">Scroll to begin</span>
+      </div>
+    </div>
+    <div style="position:relative;overflow:hidden;background:#EDE7DD">
+      <img data-parallax="0.12" src="https://images.pexels.com/photos/6802982/pexels-photo-6802982.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Hands setting ceramic cups on a warm wooden table at Ghaf cafe in Dubai" style="position:absolute;top:-7%;left:0;width:100%;height:114%;object-fit:cover">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,23,.12),rgba(28,26,23,0) 30%)"></div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section style="background:#F4EFE6;padding:clamp(110px,17vh,200px) clamp(24px,6vw,96px);text-align:center">
+    <div style="max-width:880px;margin:0 auto">
+      <span data-reveal="up" style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#8A6E55">In a city that never slows</span>
+      <p data-reveal="up" style="margin:34px 0 0;font-size:clamp(26px,3.6vw,46px);line-height:1.3;font-weight:300;letter-spacing:-.01em">We built a single, quiet room that <em style="font-style:italic">does</em>. No screens shouting, no queue to beat — only the smell of coffee, the long morning light, and the rare permission to take your time.</p>
+    </div>
+  </section>
+
+  <!-- ORIGIN / DESERT (ink) -->
+  <section style="position:relative;background:#1C1A17;color:#EDE7DD;overflow:hidden">
+    <div class="ghaf-split" style="display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch">
+      <div style="position:relative;overflow:hidden;min-height:62vh;background:#0f0e0c">
+        <img data-parallax="0.1" src="https://images.pexels.com/photos/1731660/pexels-photo-1731660.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Golden desert dunes in the United Arab Emirates" style="position:absolute;top:-7%;left:0;width:100%;height:114%;object-fit:cover;opacity:.92">
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;padding:clamp(64px,9vw,128px) clamp(28px,5vw,88px)">
+        <span data-reveal="up" style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#C9BBA8">The name</span>
+        <h2 data-reveal="up" style="margin:24px 0 0;font-weight:400;font-size:clamp(30px,4vw,56px);line-height:1.08;letter-spacing:-.015em">Named for the ghaf —<br>the tree that shelters<br>the desert.</h2>
+        <p data-reveal="up" style="margin:28px 0 0;max-width:42ch;font-size:clamp(17px,1.4vw,20px);line-height:1.7;font-weight:300;color:#BCB2A2">For centuries the ghaf has stood alone in the sand: drawing water from nothing, giving shade to every traveller who passed, asking for nothing back. We wanted to build a place with the same patience. A little shade in the middle of a fast city.</p>
+        <span data-reveal="up" style="font-family:'Noto Naskh Arabic',serif;font-size:34px;color:#8A6E55;margin-top:36px">غاف</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATMOSPHERE -->
+  <section id="atmosphere" style="background:#EDE7DD;padding:clamp(96px,15vh,180px) clamp(24px,5vw,72px)">
+    <div class="ghaf-split" style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center">
+      <div data-reveal="img" style="position:relative;overflow:hidden;aspect-ratio:4/5;background:#DAD0C2">
+        <img data-parallax="0.07" src="https://images.pexels.com/photos/6802983/pexels-photo-6802983.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="A woman cradling a warm ceramic cup in a calm, light-filled cafe" style="position:absolute;top:-6%;left:0;width:100%;height:112%;object-fit:cover">
+      </div>
+      <div>
+        <span data-reveal="up" style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#8A6E55">The atmosphere</span>
+        <h2 data-reveal="up" style="margin:22px 0 0;font-weight:400;font-size:clamp(30px,4vw,56px);line-height:1.08;letter-spacing:-.015em">Linen, stone, and<br>the long morning light.</h2>
+        <p data-reveal="up" style="margin:26px 0 0;max-width:46ch;font-size:clamp(17px,1.4vw,20px);line-height:1.7;font-weight:300;color:#5B5347">Bare plaster walls the colour of sand. Heavy oak tables worn smooth. Ceramics thrown by a studio two doors down. Nothing here is loud — the room is designed to disappear, so that the cup, the conversation and the light can take the foreground.</p>
+        <div data-reveal="up" style="display:flex;gap:48px;margin-top:44px">
+          <div><div style="font-size:clamp(28px,3vw,40px);font-weight:400">07:00</div><div style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8A6E55;margin-top:6px">Doors open</div></div>
+          <div><div style="font-size:clamp(28px,3vw,40px);font-weight:400">No.&nbsp;38</div><div style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8A6E55;margin-top:6px">Seats, by design</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFFEE -->
+  <section id="coffee" style="background:#F4EFE6;padding:clamp(96px,15vh,180px) clamp(24px,5vw,72px)">
+    <div style="max-width:1280px;margin:0 auto">
+      <div class="ghaf-split" style="display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(40px,6vw,96px);align-items:end">
+        <div>
+          <span data-reveal="up" style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#8A6E55">The coffee</span>
+          <h2 data-reveal="up" style="margin:22px 0 0;font-weight:400;font-size:clamp(32px,4.6vw,64px);line-height:1.04;letter-spacing:-.02em">Slow extraction.<br>Single origins.<br><em style="font-style:italic;font-weight:300">No rush at the bar.</em></h2>
+        </div>
+        <p data-reveal="up" style="max-width:42ch;font-size:clamp(17px,1.4vw,20px);line-height:1.7;font-weight:300;color:#5B5347">We roast in small batches and pour without a stopwatch. Ask the barista what's good today — the answer changes with the season, and they would love to tell you the story of the farm it came from.</p>
+      </div>
+
+      <div data-reveal="img" style="position:relative;overflow:hidden;aspect-ratio:16/8;margin-top:clamp(40px,6vw,80px);background:#1C1A17">
+        <img data-parallax="0.08" src="https://images.pexels.com/photos/3879495/pexels-photo-3879495.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A latte with delicate art catching a beam of warm morning light" style="position:absolute;top:-8%;left:0;width:100%;height:116%;object-fit:cover">
+      </div>
+
+      <div class="ghaf-split" style="display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,4vw,64px);margin-top:clamp(48px,6vw,80px);align-items:center">
+        <div data-reveal="img" style="position:relative;overflow:hidden;aspect-ratio:5/4;background:#DAD0C2">
+          <img data-parallax="0.06" src="https://images.pexels.com/photos/1695052/pexels-photo-1695052.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Freshly roasted coffee beans" style="position:absolute;top:-6%;left:0;width:100%;height:112%;object-fit:cover">
+        </div>
+        <div>
+          <ul style="list-style:none;margin:0;padding:0;border-top:1px solid #D7CCBC">
+            <li data-reveal="up" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid #D7CCBC"><span style="font-size:clamp(20px,2vw,26px)">Cortado</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.12em;color:#8A6E55;text-align:right">House espresso, warm milk</span></li>
+            <li data-reveal="up" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid #D7CCBC"><span style="font-size:clamp(20px,2vw,26px)">Filter of the week</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.12em;color:#8A6E55;text-align:right">Rotating single origin</span></li>
+            <li data-reveal="up" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid #D7CCBC"><span style="font-size:clamp(20px,2vw,26px)">Saffron &amp; cardamom latte</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.12em;color:#8A6E55;text-align:right">Our quiet signature</span></li>
+            <li data-reveal="up" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid #D7CCBC"><span style="font-size:clamp(20px,2vw,26px)">Iced black, date syrup</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.12em;color:#8A6E55;text-align:right">For the heat outside</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KITCHEN -->
+  <section id="kitchen" style="background:#EDE7DD;padding:clamp(96px,15vh,180px) 0 clamp(96px,15vh,180px)">
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(24px,5vw,72px)">
+      <div class="ghaf-split" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:end;margin-bottom:clamp(40px,6vw,72px)">
+        <div>
+          <span data-reveal="up" style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#8A6E55">The kitchen</span>
+          <h2 data-reveal="up" style="margin:22px 0 0;font-weight:400;font-size:clamp(32px,4.6vw,64px);line-height:1.04;letter-spacing:-.02em">Brunch that asks<br>you to stay a while.</h2>
+        </div>
+        <p data-reveal="up" style="max-width:44ch;font-size:clamp(17px,1.4vw,20px);line-height:1.7;font-weight:300;color:#5B5347">Vegetable-led, generous, and unhurried — plates built to be lingered over and shared across the table. The menu is short on purpose, and changes with the market.</p>
+      </div>
+    </div>
+
+    <div data-reveal="img" style="position:relative;overflow:hidden;height:clamp(380px,62vh,680px);margin:0 clamp(24px,5vw,72px);background:#1C1A17">
+      <img data-parallax="0.1" src="https://images.pexels.com/photos/2074130/pexels-photo-2074130.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="An overhead view of a rustic shared brunch table with coffee and pastries" style="position:absolute;top:-8%;left:0;width:100%;height:116%;object-fit:cover">
+    </div>
+
+    <div class="ghaf-split" style="max-width:1280px;margin:clamp(48px,6vw,80px) auto 0;padding:0 clamp(24px,5vw,72px);display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,4vw,56px)">
+      <div data-reveal="img" style="position:relative;overflow:hidden;aspect-ratio:4/3;background:#DAD0C2">
+        <img data-parallax="0.06" src="https://images.pexels.com/photos/2122294/pexels-photo-2122294.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Poached eggs and avocado on a beautifully plated brunch dish" style="position:absolute;top:-6%;left:0;width:100%;height:112%;object-fit:cover">
+      </div>
+      <div data-reveal="img" style="position:relative;overflow:hidden;aspect-ratio:4/3;background:#DAD0C2">
+        <img data-parallax="0.06" src="https://images.pexels.com/photos/1855214/pexels-photo-1855214.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="A bright brunch plate served with fresh citrus" style="position:absolute;top:-6%;left:0;width:100%;height:112%;object-fit:cover">
+      </div>
+    </div>
+
+    <div style="max-width:1280px;margin:clamp(40px,5vw,64px) auto 0;padding:0 clamp(24px,5vw,72px)">
+      <ul class="ghaf-2col" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(40px,6vw,96px)">
+        <li data-reveal="up" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid #D7CCBC"><span style="font-size:clamp(20px,2vw,26px)">Slow eggs &amp; sourdough</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.12em;color:#8A6E55">Cultured butter</span></li>
+        <li data-reveal="up" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid #D7CCBC"><span style="font-size:clamp(20px,2vw,26px)">Saffron labneh bowl</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.12em;color:#8A6E55">Olive oil, za'atar</span></li>
+        <li data-reveal="up" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid #D7CCBC"><span style="font-size:clamp(20px,2vw,26px)">Pistachio knafeh pancakes</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.12em;color:#8A6E55">Orange blossom</span></li>
+        <li data-reveal="up" style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid #D7CCBC"><span style="font-size:clamp(20px,2vw,26px)">Citrus &amp; olive oil cake</span><span style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.12em;color:#8A6E55">Baked each morning</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- THE SPACE -->
+  <section id="space" style="background:#F4EFE6;padding:clamp(96px,15vh,180px) clamp(24px,5vw,72px)">
+    <div style="max-width:1280px;margin:0 auto">
+      <div style="text-align:center;max-width:680px;margin:0 auto">
+        <span data-reveal="up" style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#8A6E55">The space</span>
+        <h2 data-reveal="up" style="margin:22px 0 0;font-weight:400;font-size:clamp(32px,4.6vw,64px);line-height:1.04;letter-spacing:-.02em">Made for staying.</h2>
+        <p data-reveal="up" style="margin:24px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.7;font-weight:300;color:#5B5347">Come for an hour and lose the afternoon. However you arrive, the room makes room for it.</p>
+      </div>
+
+      <div class="ghaf-3col" style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(48px,7vw,88px)">
+        <div>
+          <div data-reveal="img" style="position:relative;overflow:hidden;aspect-ratio:3/4;background:#DAD0C2">
+            <img data-parallax="0.05" src="https://images.pexels.com/photos/4350057/pexels-photo-4350057.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A person taking a quiet, contemplative pause in the cafe" style="position:absolute;top:-5%;left:0;width:100%;height:110%;object-fit:cover">
+          </div>
+          <h3 data-reveal="up" style="margin:22px 0 0;font-weight:400;font-size:clamp(22px,2.2vw,30px)">For working</h3>
+          <p data-reveal="up" style="margin:10px 0 0;font-size:16px;line-height:1.65;font-weight:300;color:#6B6353">Fast Wi-Fi, deep tables, low music until noon. The remote worker's quiet corner of Dubai.</p>
+        </div>
+        <div style="margin-top:clamp(0px,5vw,72px)">
+          <div data-reveal="img" style="position:relative;overflow:hidden;aspect-ratio:3/4;background:#DAD0C2">
+            <img data-parallax="0.05" src="https://images.pexels.com/photos/2074130/pexels-photo-2074130.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Friends sharing a table full of food and coffee" style="position:absolute;top:-5%;left:0;width:100%;height:110%;object-fit:cover">
+          </div>
+          <h3 data-reveal="up" style="margin:22px 0 0;font-weight:400;font-size:clamp(22px,2.2vw,30px)">For meeting</h3>
+          <p data-reveal="up" style="margin:10px 0 0;font-size:16px;line-height:1.65;font-weight:300;color:#6B6353">Long tables that gather a crowd. Bring friends, bring the family, bring a first date.</p>
+        </div>
+        <div>
+          <div data-reveal="img" style="position:relative;overflow:hidden;aspect-ratio:3/4;background:#DAD0C2">
+            <img data-parallax="0.05" src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Steam rising over a warm wooden counter detail" style="position:absolute;top:-5%;left:0;width:100%;height:110%;object-fit:cover">
+          </div>
+          <h3 data-reveal="up" style="margin:22px 0 0;font-weight:400;font-size:clamp(22px,2.2vw,30px)">For nothing at all</h3>
+          <p data-reveal="up" style="margin:10px 0 0;font-size:16px;line-height:1.65;font-weight:300;color:#6B6353">A book, a window seat, a second cup. The art of doing absolutely nothing, well.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT (ink) -->
+  <section id="visit" style="position:relative;background:#1C1A17;color:#EDE7DD;overflow:hidden">
+    <div style="position:relative;overflow:hidden;height:clamp(300px,40vh,440px)">
+      <img data-parallax="0.1" src="https://images.pexels.com/photos/1170659/pexels-photo-1170659.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="An overhead latte on a dark table, inviting a visit to Ghaf" style="position:absolute;top:-8%;left:0;width:100%;height:116%;object-fit:cover;opacity:.78">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,23,.35),rgba(28,26,23,.85))"></div>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px">
+        <span data-reveal="up" style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#C9BBA8">Come and sit a while</span>
+        <h2 data-reveal="up" style="margin:18px 0 0;font-weight:400;font-size:clamp(34px,5vw,72px);line-height:1.02;letter-spacing:-.02em">We saved you a seat.</h2>
+      </div>
+    </div>
+
+    <div class="ghaf-3col" style="max-width:1180px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(24px,5vw,72px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,5vw,72px)">
+      <div data-reveal="up">
+        <div style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8A6E55;margin-bottom:16px">Find us</div>
+        <address style="font-style:normal;font-size:clamp(18px,1.6vw,22px);line-height:1.6;font-weight:300">Unit 12, Alserkal Avenue<br>Al Quoz 1, Dubai<br>United Arab Emirates</address>
+      </div>
+      <div data-reveal="up">
+        <div style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8A6E55;margin-bottom:16px">Hours</div>
+        <div style="font-size:clamp(18px,1.6vw,22px);line-height:1.7;font-weight:300">
+          <div style="display:flex;justify-content:space-between;gap:16px;max-width:280px"><span>Mon — Thu</span><span style="color:#BCB2A2">7:00 – 19:00</span></div>
+          <div style="display:flex;justify-content:space-between;gap:16px;max-width:280px"><span>Fri — Sun</span><span style="color:#BCB2A2">7:00 – 22:00</span></div>
+        </div>
+      </div>
+      <div data-reveal="up">
+        <div style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8A6E55;margin-bottom:16px">Reserve</div>
+        <p style="margin:0 0 22px;font-size:clamp(18px,1.6vw,22px);line-height:1.6;font-weight:300;color:#BCB2A2">Weekday tables walk in.<br>Weekend brunch by booking.</p>
+        <a href="mailto:hello@ghaf.cafe" style="display:inline-block;font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;background:#EDE7DD;color:#1C1A17;padding:15px 28px;border-radius:999px">Book a table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background:#F4EFE6;padding:clamp(96px,14vh,170px) clamp(24px,5vw,72px)">
+    <div style="max-width:1080px;margin:0 auto">
+      <span data-reveal="up" style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:#8A6E55">Good to know</span>
+      <div class="ghaf-2col" style="display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(40px,6vw,80px);margin-top:clamp(36px,5vw,56px)">
+        <article data-reveal="up"><h3 style="margin:0;font-weight:400;font-size:clamp(21px,2vw,27px);line-height:1.25">Where is Ghaf in Dubai?</h3><p style="margin:14px 0 0;font-size:17px;line-height:1.7;font-weight:300;color:#5B5347">Unit 12, Alserkal Avenue, Al Quoz 1 — inside the arts district, minutes from Sheikh Zayed Road, with free street parking nearby.</p></article>
+        <article data-reveal="up"><h3 style="margin:0;font-weight:400;font-size:clamp(21px,2vw,27px);line-height:1.25">Is it good for remote work?</h3><p style="margin:14px 0 0;font-size:17px;line-height:1.7;font-weight:300;color:#5B5347">Mornings are built for focus — fast Wi-Fi, generous tables, power at most seats, and music kept low until midday.</p></article>
+        <article data-reveal="up"><h3 style="margin:0;font-weight:400;font-size:clamp(21px,2vw,27px);line-height:1.25">Do you take reservations?</h3><p style="margin:14px 0 0;font-size:17px;line-height:1.7;font-weight:300;color:#5B5347">Weekday tables are walk-in. Weekend brunch, Friday to Sunday, can be booked — we recommend it for groups of four or more.</p></article>
+        <article data-reveal="up"><h3 style="margin:0;font-weight:400;font-size:clamp(21px,2vw,27px);line-height:1.25">Vegetarian &amp; vegan options?</h3><p style="margin:14px 0 0;font-size:17px;line-height:1.7;font-weight:300;color:#5B5347">The kitchen is vegetable-led. Vegetarian plates always, clearly marked vegan and gluten-free dishes, plus oat and almond milk at the bar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#1C1A17;color:#BCB2A2;padding:clamp(64px,9vw,110px) clamp(24px,5vw,72px) 40px">
+    <div class="ghaf-foot" style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;align-items:start;border-bottom:1px solid #2E2A25;padding-bottom:clamp(48px,6vw,80px)">
+      <div>
+        <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:34px;letter-spacing:.32em;color:#EDE7DD;padding-left:.32em">GHAF</span><span style="font-family:'Noto Naskh Arabic',serif;font-size:24px;color:#8A6E55">غاف</span></div>
+        <p style="margin:22px 0 0;max-width:34ch;font-size:17px;line-height:1.7;font-weight:300">A house of slow mornings in Alserkal Avenue, Dubai. Specialty coffee, unhurried brunch, and a little shade in a fast city.</p>
+      </div>
+      <div>
+        <div style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8A6E55;margin-bottom:18px">Explore</div>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:17px;font-weight:300">
+          <li><a href="#atmosphere" style="border-bottom:1px solid transparent" style-hover="border-bottom:1px solid #8A6E55">The Atmosphere</a></li>
+          <li><a href="#coffee" style="border-bottom:1px solid transparent" style-hover="border-bottom:1px solid #8A6E55">The Coffee</a></li>
+          <li><a href="#kitchen" style="border-bottom:1px solid transparent" style-hover="border-bottom:1px solid #8A6E55">The Kitchen</a></li>
+          <li><a href="#visit" style="border-bottom:1px solid transparent" style-hover="border-bottom:1px solid #8A6E55">Visit Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8A6E55;margin-bottom:18px">Stay close</div>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:17px;font-weight:300">
+          <li><a href="https://instagram.com/ghaf.cafe" style="border-bottom:1px solid transparent" style-hover="border-bottom:1px solid #8A6E55">Instagram</a></li>
+          <li><a href="mailto:hello@ghaf.cafe" style="border-bottom:1px solid transparent" style-hover="border-bottom:1px solid #8A6E55">hello@ghaf.cafe</a></li>
+          <li><a href="#visit" style="border-bottom:1px solid transparent" style-hover="border-bottom:1px solid #8A6E55">+971 4 000 0000</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="max-width:1280px;margin:0 auto;padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-family:'Hanken Grotesk',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6E665A">
+      <span>© 2026 Ghaf Coffee House — Dubai, UAE</span>
+      <span>Slow mornings, every day</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;motion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const root = document.getElementById('ghaf-root');
+    if (!root) return;
+    this.root = root;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.motion = this.props.motion !== false && !reduce;
+
+    // Reveal-on-scroll (rect-based; IntersectionObserver is unreliable in scaled preview frames)
+    this.revealItems = Array.from(root.querySelectorAll('[data-reveal]'));
+    if (this.motion) {
+      this.revealItems.forEach(el => {
+        const kind = el.getAttribute('data-reveal');
+        el.style.opacity = '0';
+        el.style.transform = kind === 'img' ? 'scale(1.05)' : 'translateY(30px)';
+        el.style.transition = 'opacity 1.1s cubic-bezier(.16,.7,.2,1), transform 1.2s cubic-bezier(.16,.7,.2,1)';
+        el.style.willChange = 'opacity, transform';
+      });
+      this.parallax = Array.from(root.querySelectorAll('[data-parallax]'));
+    } else {
+      this.parallax = [];
+    }
+
+    this.revealVisible = () => {
+      if (!this.motion || !this.revealItems.length) return;
+      const vh = window.innerHeight;
+      const trigger = vh * 0.9;
+      this.revealItems = this.revealItems.filter(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < trigger && r.bottom > -40) {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          return false; // revealed; drop from pending
+        }
+        return true;
+      });
+    };
+
+    this.tick = () => {
+      this._raf = null;
+      const vh = window.innerHeight;
+      if (this.motion) {
+        for (const el of this.parallax) {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) continue;
+          const speed = parseFloat(el.getAttribute('data-parallax')) || 0.1;
+          const off = (r.top + r.height / 2 - vh / 2) * -speed;
+          el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
+        }
+      }
+      this.revealVisible();
+      this.updateNav();
+    };
+    this.onScroll = () => { if (this._raf) return; this._raf = requestAnimationFrame(this.tick); };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    this.tick();
+    // Safety polling so nothing stays hidden if scroll events don't fire in the host frame
+    if (this.motion) {
+      this._poll = setInterval(() => {
+        this.revealVisible();
+        if (!this.revealItems.length) { clearInterval(this._poll); this._poll = null; }
+      }, 200);
+    }
+  }
+
+  updateNav() {
+    if (!this.root) return;
+    const nav = this.root.querySelector('[data-nav]');
+    if (!nav) return;
+    const solid = window.scrollY > window.innerHeight * 0.78;
+    if (solid === this._solid) return;
+    this._solid = solid;
+    if (solid) {
+      nav.style.background = 'rgba(244,239,230,0.9)';
+      nav.style.backdropFilter = 'blur(10px)';
+      nav.style.webkitBackdropFilter = 'blur(10px)';
+      nav.style.borderBottomColor = 'rgba(28,26,23,0.08)';
+      nav.style.padding = '14px clamp(20px,5vw,72px)';
+    } else {
+      nav.style.background = 'transparent';
+      nav.style.backdropFilter = 'none';
+      nav.style.webkitBackdropFilter = 'none';
+      nav.style.borderBottomColor = 'rgba(28,26,23,0)';
+      nav.style.padding = '22px clamp(20px,5vw,72px)';
+    }
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+    if (this._poll) clearInterval(this._poll);
+  }
+
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
